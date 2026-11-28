@@ -7,7 +7,7 @@
 ## 技術スタック
 
 - **Backend**: Python 3.11+ / FastAPI / SQLAlchemy 2.x / Alembic
-- **Frontend**: TypeScript / React 18 / Vite 7 / MUI v6
+- **Frontend**: TypeScript / React 19 / Vite 8 / MUI v9
 - **DB**: PostgreSQL 16（本番）/ SQLite in-memory（テスト）
 - **認証**: JWT（Cookie ベース）
 - **デプロイ**: Render（BE: Web Service, FE: Static Site）
@@ -40,15 +40,16 @@ kakuho/
 ```bash
 # Backend
 cd backend
-poetry install
-poetry run python -m pytest tests/ -v          # テスト実行
-poetry run uvicorn main:app --reload           # 開発サーバー
+uv sync --group dev
+uv run python -m pytest tests/ -v              # テスト実行
+uv run uvicorn main:app --reload               # 開発サーバー
 
 # Frontend
 cd frontend/app
 npm install
 npm run dev                                     # 開発サーバー
 npx vitest run                                  # テスト実行
+npm run build                                   # tsc + vite build
 ```
 
 ## データモデル
@@ -66,6 +67,7 @@ Event (1) → (N) Stage (1) → (N) SeatGroup (1) → (N) TicketType (1) → (N)
 
 ## CI/CD
 
-- `test.yml`: backend(pytest) + frontend(vitest)
+- `test.yml`: backend(pytest, uv) + frontend(vitest, npm)
+- `ci.yml`: frontend の tsc / test / build（npm）
 - `gemini-review.yml`: PR 自動レビュー
 - push 時 Render 自動デプロイ
